@@ -46,7 +46,8 @@ if (LOGGER && location.hostname.endsWith('github.io')) {
   const id = Math.random().toString(36).slice(2, 8);
 
   new MutationObserver(() => {
-    const name = document.getElementById('caption').textContent.trim();
+    // the caption is drawn as an SVG, so the name is in its label, not its text
+    const name = document.querySelector('#caption svg')?.getAttribute('aria-label');
     if (name && name !== room) { count(); room = name; }
   }).observe(document.getElementById('title'), { subtree: true, childList: true, characterData: true });
 
