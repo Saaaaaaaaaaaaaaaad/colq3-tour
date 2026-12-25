@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9e1d3">
+<title>A Woodcraft Centre on the Nile</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="3D walk through the woodcraft centre, room by room"></canvas>
+<div id="veil" style="position:fixed;inset:0;background:#f6efe2;opacity:0;pointer-events:none"></div>
+<div class="bar top"></div><div class="bar bottom"></div>
+<p id="title" aria-live="polite"><span id="num"></span><i></i><span id="caption"></span></p>
+<div id="spots"></div>
+<div id="cue" aria-hidden="true"><em><b></b><b></b></em><span></span></div>
+<p id="done"><span></span></p>
+<div id="controls">
+  <button id="back" aria-label="Hold to walk back"><svg viewBox="0 0 24 24"><path d="M6 10l6 6 6-6"/></svg></button>
+  <button id="go" aria-label="Hold to walk forward"><svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle id="ring" cx="50" cy="50" r="46" pathLength="1"/></svg><span id="golabel"></span></button>
+  <button id="bird" aria-label="Bird’s-eye view"><svg viewBox="0 0 24 24"><path class="a" d="M12 4l8 4.5-8 4.5-8-4.5zM4 13l8 4.5 8-4.5"/><path class="b" d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<p id="hint"></p>
+<div id="nav"><svg id="route" aria-hidden="true"><path/></svg></div>
+<button id="dusk" aria-label="Evening"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg></button>
+<div id="qr" aria-hidden="true"></div>
+<section id="card">
+  <p id="over"></p>
+  <h1><span id="title1"></span><span id="title2"></span></h1>
+  <i></i>
+  <p id="line"></p>
+  <button id="enter" disabled><span id="enterlabel"></span></button>
+</section>
+<section id="end" class="gone" inert>
+  <p id="endover"></p>
+  <h1><span id="endt1"></span><span id="endt2"></span></h1>
+  <div id="marks"></div>
+  <p id="endcount"></p>
+  <p id="endtip"></p>
+  <button id="endagain"><span id="endagainlabel"></span></button>
+  <p id="endpass"></p>
+</section>
+<script type="module" src="play.js"></script>
+</body>
+</html>
